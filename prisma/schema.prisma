@@ -1,17 +1,79 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+/**
+ * PRISMA SCHEMA FILE
+ *
+ * Prisma is an ORM (Object-Relational Mapping) tool that provides:
+ * - Type-safe database client
+ * - Database migrations
+ * - Schema modeling with this file
+ *
+ * IMPORTANT NOTE: This Prisma configuration is currently UNUSED
+ * The project uses Supabase for database operations instead
+ *
+ * Documentation: https://pris.ly/d/prisma-schema
+ * Learn more: https://pris.ly/d/prisma-schema
+ */
 
+/**
+ * GENERATOR
+ * Defines what code/artifacts to generate from this schema
+ */
 generator client {
+  // Generate the Prisma Client for JavaScript/TypeScript
+  // This creates the type-safe database client in node_modules/@prisma/client
   provider = "prisma-client-js"
 }
 
+/**
+ * DATASOURCE
+ * Defines the database connection
+ */
 datasource db {
+  // Database type - PostgreSQL
+  // Other options: mysql, sqlite, sqlserver, mongodb, cockroachdb
   provider = "postgresql"
+
+  // Database connection string from environment variable
+  // Should be defined in .env file as: DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
   url      = env("DATABASE_URL")
 }
 
+/**
+ * MODEL: Note
+ *
+ * Defines the structure of the "Note" table in the database
+ * NOTE: This model doesn't match the current database schema (which uses 'usuarios')
+ * This appears to be from a different project or an earlier version
+ *
+ * When using Prisma, this would create a table with these columns:
+ */
 model Note {
+  // Primary key field
+  // @id - marks this as the primary key
+  // @default(autoincrement()) - automatically increments for each new record
   id Int @id @default(autoincrement())
+
+  // Title of the note (String = VARCHAR in SQL)
   title String
+
+  // Content/body of the note (String = VARCHAR in SQL)
+  // For longer text, consider using String @db.Text
   content String
 }
+
+/**
+ * USAGE INSTRUCTIONS (if you want to use Prisma):
+ *
+ * 1. Ensure DATABASE_URL is set in your .env file
+ * 2. Run migrations: npx prisma migrate dev --name init
+ * 3. Generate client: npx prisma generate
+ * 4. Use in code:
+ *    import { PrismaClient } from '@prisma/client'
+ *    const prisma = new PrismaClient()
+ *    const notes = await prisma.note.findMany()
+ *
+ * COMMON PRISMA COMMANDS:
+ * - npx prisma studio        # Open visual database editor
+ * - npx prisma migrate dev   # Create and apply migrations
+ * - npx prisma db push       # Push schema changes without migrations
+ * - npx prisma generate      # Regenerate Prisma Client after schema changes
+ */

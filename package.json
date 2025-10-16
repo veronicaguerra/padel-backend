@@ -1,29 +1,94 @@
 {
+  // Package name - identifier for the project (currently named notes-app-server)
   "name": "notes-app-server",
+
+  // Version following semantic versioning (MAJOR.MINOR.PATCH)
   "version": "1.0.0",
+
+  // Brief description of what this package does
   "description": "server app",
+
+  // Entry point - the main file that gets executed when the app starts
   "main": "./src/index.js",
+
+  /**
+   * NPM SCRIPTS - Commands you can run with 'npm run <script-name>'
+   *
+   * start: Production mode - runs the app directly with Node.js
+   *        Usage: npm start
+   *
+   * dev: Development mode - uses nodemon to auto-restart on file changes
+   *      Usage: npm run dev
+   */
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js"
   },
+
+  // Package author information (currently empty)
   "author": "",
+
+  // License type - ISC is a permissive open-source license
   "license": "ISC",
+
+  /**
+   * MODULE TYPE
+   * "module" enables ES6 imports (import/export) instead of CommonJS (require/module.exports)
+   * This allows using modern JavaScript syntax in Node.js
+   */
   "type": "module",
+
+  /**
+   * DEVELOPMENT DEPENDENCIES
+   * Packages only needed during development, not in production
+   * Installed with: npm install --save-dev <package>
+   */
   "devDependencies": {
+    // TypeScript type definitions for cors library (enables IDE autocomplete)
     "@types/cors": "^2.8.15",
+
+    // TypeScript type definitions for Express.js
     "@types/express": "^4.17.20",
+
+    // TypeScript type definitions for Node.js APIs
     "@types/node": "^20.8.7",
+
+    // Nodemon - auto-restarts server when files change during development
     "nodemon": "^3.0.1",
+
+    // ts-node - allows running TypeScript files directly without compilation
+    // NOTE: Currently unused as the project uses JavaScript (.js files)
     "ts-node": "^10.9.1",
+
+    // TypeScript compiler
+    // NOTE: Currently unused - tsconfig.json exists but code is in JavaScript
     "typescript": "^5.2.2"
   },
+
+  /**
+   * PRODUCTION DEPENDENCIES
+   * Packages required to run the application in production
+   * Installed with: npm install <package>
+   */
   "dependencies": {
+    // Prisma ORM client for database operations
+    // NOTE: Currently unused - project uses Supabase instead
     "@prisma/client": "^5.4.2",
+
+    // Supabase JavaScript client - used for all database operations
     "@supabase/supabase-js": "^2.53.0",
+
+    // CORS middleware - enables cross-origin requests
     "cors": "^2.8.5",
+
+    // Express.js - web framework for building the REST API
     "express": "^4.18.2",
+
+    // Prisma CLI for database migrations and schema management
+    // NOTE: Currently unused - project uses Supabase
     "prisma": "^5.4.2",
+
+    // Dotenv - loads environment variables from .env file
     "dotenv": "^16.3.1"
   }
 }

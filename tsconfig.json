@@ -1,8 +1,23 @@
 {
+  /**
+   * TYPESCRIPT CONFIGURATION FILE (tsconfig.json)
+   *
+   * This file configures the TypeScript compiler options for the project.
+   *
+   * IMPORTANT NOTE: This project currently uses JavaScript (.js files), not TypeScript (.ts files)
+   * This configuration file exists but is not actively used. Consider either:
+   * 1. Migrating the project to TypeScript, OR
+   * 2. Removing this file if TypeScript won't be used
+   *
+   * Documentation: https://aka.ms/tsconfig
+   */
   "compilerOptions": {
     /* Visit https://aka.ms/tsconfig to read more about this file */
 
-    /* Projects */
+    /* ========================================
+       PROJECTS
+       Options for managing multi-project TypeScript setups
+       ======================================== */
     // "incremental": true,                              /* Save .tsbuildinfo files to allow for incremental compilation of projects. */
     // "composite": true,                                /* Enable constraints that allow a TypeScript project to be used with project references. */
     // "tsBuildInfoFile": "./.tsbuildinfo",              /* Specify the path to .tsbuildinfo incremental compilation file. */
@@ -10,7 +25,17 @@
     // "disableSolutionSearching": true,                 /* Opt a project out of multi-project reference checking when editing. */
     // "disableReferencedProjectLoad": true,             /* Reduce the number of projects loaded automatically by TypeScript. */
 
-    /* Language and Environment */
+    /* ========================================
+       LANGUAGE AND ENVIRONMENT
+       Controls JavaScript language version and runtime environment
+       ======================================== */
+
+    /**
+     * target: "es2016" (ES7)
+     * Specifies the JavaScript version to compile to
+     * ES2016 includes features like: async/await, exponentiation operator (**)
+     * This is suitable for modern Node.js environments
+     */
     "target": "es2016",                                  /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */
     // "lib": [],                                        /* Specify a set of bundled library declaration files that describe the target runtime environment. */
     // "jsx": "preserve",                                /* Specify what JSX code is generated. */
@@ -24,7 +49,17 @@
     // "useDefineForClassFields": true,                  /* Emit ECMAScript-standard-compliant class fields. */
     // "moduleDetection": "auto",                        /* Control what method is used to detect module-format JS files. */
 
-    /* Modules */
+    /* ========================================
+       MODULES
+       Controls how module imports/exports are handled
+       ======================================== */
+
+    /**
+     * module: "commonjs"
+     * Generates CommonJS module code (require/module.exports)
+     * This is the standard module system for Node.js
+     * Note: package.json uses "type": "module" for ES6 modules, which conflicts with this setting
+     */
     "module": "commonjs",                                /* Specify what module code is generated. */
     // "rootDir": "./",                                  /* Specify the root folder within your source files. */
     // "moduleResolution": "node10",                     /* Specify how TypeScript looks up a file from a given module specifier. */
@@ -73,15 +108,48 @@
     // "declarationDir": "./",                           /* Specify the output directory for generated declaration files. */
     // "preserveValueImports": true,                     /* Preserve unused imported values in the JavaScript output that would otherwise be removed. */
 
-    /* Interop Constraints */
+    /* ========================================
+       INTEROP CONSTRAINTS
+       Options for compatibility between different module systems
+       ======================================== */
     // "isolatedModules": true,                          /* Ensure that each file can be safely transpiled without relying on other imports. */
     // "verbatimModuleSyntax": true,                     /* Do not transform or elide any imports or exports not marked as type-only, ensuring they are written in the output file's format based on the 'module' setting. */
     // "allowSyntheticDefaultImports": true,             /* Allow 'import x from y' when a module doesn't have a default export. */
+
+    /**
+     * esModuleInterop: true
+     * Enables better compatibility when importing CommonJS modules using ES6 import syntax
+     * Example: import express from 'express' instead of import * as express from 'express'
+     */
     "esModuleInterop": true,                             /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */
+
     // "preserveSymlinks": true,                         /* Disable resolving symlinks to their realpath. This correlates to the same flag in node. */
+
+    /**
+     * forceConsistentCasingInFileNames: true
+     * Prevents issues when moving code between case-sensitive and case-insensitive file systems
+     * Example: Errors if you import './User' but the file is 'user.ts'
+     */
     "forceConsistentCasingInFileNames": true,            /* Ensure that casing is correct in imports. */
 
-    /* Type Checking */
+    /* ========================================
+       TYPE CHECKING
+       Controls the strictness of TypeScript's type checking
+       ======================================== */
+
+    /**
+     * strict: true
+     * Enables ALL strict type-checking options. This includes:
+     * - noImplicitAny: Variables must have explicit types
+     * - strictNullChecks: null and undefined are distinct types
+     * - strictFunctionTypes: Function parameter types are checked more strictly
+     * - strictBindCallApply: bind/call/apply arguments are type-checked
+     * - strictPropertyInitialization: Class properties must be initialized
+     * - noImplicitThis: 'this' must have an explicit type
+     * - alwaysStrict: Parse in strict mode and emit "use strict"
+     *
+     * This is the recommended setting for new projects
+     */
     "strict": true,                                      /* Enable all strict type-checking options. */
     // "noImplicitAny": true,                            /* Enable error reporting for expressions and declarations with an implied 'any' type. */
     // "strictNullChecks": true,                         /* When type checking, take into account 'null' and 'undefined'. */
@@ -102,8 +170,25 @@
     // "allowUnusedLabels": true,                        /* Disable error reporting for unused labels. */
     // "allowUnreachableCode": true,                     /* Disable error reporting for unreachable code. */
 
-    /* Completeness */
+    /* ========================================
+       COMPLETENESS
+       Performance optimizations for type checking
+       ======================================== */
     // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
+
+    /**
+     * skipLibCheck: true
+     * Skips type checking of all declaration files (*.d.ts)
+     * This speeds up compilation but may miss type errors in dependencies
+     * Recommended for most projects as third-party library types are usually correct
+     */
     "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
   }
+
+  /* Additional configuration options you might want to add:
+   * "include": ["src/**\/*"],
+   * "exclude": ["node_modules", "dist"],
+   * "outDir": "./dist",
+   * "rootDir": "./src"
+   */
 }
